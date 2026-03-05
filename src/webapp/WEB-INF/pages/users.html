@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Spisok users</title>
+</head>
+<body>
+<h2>Users</h2>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Do</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}">1</td>
+        <td th:text="${user.firstName}">Ivan</td>
+        <td th:text="${user.lastName}">Ivanov</td>
+        <td th:text="${user.email}">ivan@mail.com</td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${user.id})}">Redactor</a>
+            <a th:href="@{/delete/{id}(id=${user.id})}" onclick="return confirm('Udalit?')">Dlt</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Dobavit User</h3>
+<form th:action="@{/add}" th:object="${newUser}" method="post">
+    <label>First Name: <input type="text" th:field="*{firstName}" required/></label><br/>
+    <label>Last Name: <input type="text" th:field="*{lastName}" required/></label><br/>
+    <label>Email: <input type="email" th:field="*{email}" required/></label><br/>
+    <button type="submit">Dobavit</button>
+</form>
+</body>
+</html>
