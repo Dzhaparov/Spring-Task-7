@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Redactor User</title>
+</head>
+<body>
+<h2>Redactirovat</h2>
+
+<form th:action="@{/update}" th:object="${user}" method="post">
+    <input type="hidden" th:field="*{id}" />
+    <label>First Name: <input type="text" th:field="*{firstName}" required/></label><br/>
+    <label>Last Name: <input type="text" th:field="*{lastName}" required/></label><br/>
+    <label>Email: <input type="email" th:field="*{email}" required/></label><br/>
+    <button type="submit">Save</button>
+</form>
+<br/>
+<a th:href="@{/}">Obratno k spisku</a>
+</body>
+</html>
