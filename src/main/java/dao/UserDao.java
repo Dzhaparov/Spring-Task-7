@@ -1,17 +1,16 @@
 package dao;
 
+import jakarta.persistence.EntityManager;
 import model.User;
-
 import org.springframework.stereotype.Repository;
+import org.springframework.beans.factory.annotation.Autowired;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
 import java.util.List;
 
 @Repository
 public class UserDao implements Dao {
 
-    @PersistenceContext
+    @Autowired
     private EntityManager entityManager;
 
     @Override
